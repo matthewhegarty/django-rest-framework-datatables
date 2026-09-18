@@ -1,2 +1,1 @@
-djangorestframework>=3.7
-pytz
+djangorestframework>=3.14

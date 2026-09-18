@@ -29,12 +29,14 @@ class DatatablesFilterBackend(filters.DatatablesBaseFilterBackend,
             return queryset
 
         if not self.disable_total_count:
-            self.set_count_before(view, view.get_queryset().count())
+            count = self.get_queryset_count_before(request, view.get_queryset(), view)
+            self.set_count_before(view, count)
 
         # parsed datatables_query will be an attribute of the filterset
         filterset = self.get_filterset(request, queryset, view)
         if filterset is None:
-            self.set_count_after(view, queryset.count())
+            count = self.get_queryset_count_after(request, queryset, view)
+            self.set_count_after(view, count)
             return queryset
 
         if not filterset.is_valid() and self.raise_exception:
@@ -44,7 +46,10 @@ class DatatablesFilterBackend(filters.DatatablesBaseFilterBackend,
         if global_q:
             queryset = queryset.filter(global_q).distinct()
 
-        self.set_count_after(view, queryset.count())
+        count = self.get_queryset_count_after(
+            request, queryset, view
+        )
+        self.set_count_after(view, count)
 
         # TODO Can we use OrderingFilter, maybe in DatatablesFilterSet, by
         # default? See
@@ -101,3 +106,18 @@ class DatatablesFilterBackend(filters.DatatablesBaseFilterBackend,
                            + lookup)
         self.append_additional_ordering(ret, view)
         return ret
+
+    def get_queryset_count_before(self, request, queryset, view):
+        """
+        Provide an overrideable method to return a custom count.
+        This can be useful for very large tables, as calls to model.count()
+        can be very expensive.
+        """
+        return queryset.count()
+
+    def get_queryset_count_after(self, request, queryset, view):
+        """
+        See
+        :meth:`~rest_framework_datatables.django_filters.backends.DatatablesFilterBackend.get_queryset_count_before`.
+        """
+        return queryset.count()

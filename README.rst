@@ -20,15 +20,11 @@ You can play with a demo of the example app on `Python Anywhere <https://izimobi
 Requirements
 ------------
 
-- Python (3.7, 3.8, 3.9)
-- Django (2.0, 2.1, 2.2, 3.0, 3.1, 3.2, 4.0)
-- Django REST Framework (3.7, 3.8, 3.9, 3.10, 3.11, 3.12)
+- Python (3.8, 3.9, 3.10, 3.11, 3.12)
+- Django (3.2, 4.1, 4.2)
+- Django REST Framework (3.14)
 
-Please note:
-
-- Django 3.X branch is only supported with Django REST Framework 3.11 or superior and DRF-datatables version 0.5.1 or superior.
-- Django 4.X branch is only supported with Django REST Framework 3.12 or superior and DRF-datatables version 0.7.0 or superior.
-
+We highly recommend and only officially support the latest patch release of each Python, Django and Django Rest Framework series.
 
 Quickstart
 ----------
@@ -195,13 +191,13 @@ To build the documentation:
 .. code:: bash
 
     $ cd docs
-    $ make clean && make build
+    $ make clean && make html
 
 
 .. _tox: http://tox.readthedocs.org/en/latest/
 
 .. |build-status-image| image:: https://api.travis-ci.com/izimobil/django-rest-framework-datatables.svg?branch=master
-   :target: http://travis-ci.com/izimobil/django-rest-framework-datatables?branch=master
+   :target: https://app.travis-ci.com/github/izimobil/django-rest-framework-datatables
    :alt: Travis build
 
 .. |codecov-image| image:: https://codecov.io/gh/izimobil/django-rest-framework-datatables/branch/master/graph/badge.svg
